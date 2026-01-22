@@ -140,7 +140,7 @@ make clean
 
 This project originated as an academic exercise at ENSGTI (École Nationale Supérieure en Génie des Technologies Industrielles), Pau, France, in 2017-2018.
 
-**Original authors**: Clara Leroux & Younes Ajeddig  
+**Original authors**: Younes Ajeddig  
 **Supervisor**: Prof. Jean-Michel Reneaume
 
 The Fortran core uses the D.I.S.Co integrator (Gear's BDF method) for solving the index-1 DAE system representing batch distillation dynamics.

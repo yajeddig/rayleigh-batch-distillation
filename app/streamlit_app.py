@@ -492,6 +492,6 @@ else:
 
 st.markdown("---")
 st.markdown(
-    "*ENSGTI 2017-2018 • Clara Leroux & Younes Ajeddig • "
+    "*ENSGTI 2017-2018 • Younes Ajeddig • "
     "Supervised by Prof. J.M. Reneaume*"
 )
