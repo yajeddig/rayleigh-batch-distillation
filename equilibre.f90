@@ -1,0 +1,16 @@
+SUBROUTINE equilibre(K,gamm,PRESSION,PSAT,NC)
+
+  IMPLICIT NONE
+
+  integer :: i, NC
+  DOUBLE PRECISION,DIMENSION(NC) :: gamm
+  DOUBLE PRECISION,DIMENSION(NC) :: PSAT
+  DOUBLE PRECISION,DIMENSION(NC) :: K
+  DOUBLE PRECISION :: PRESSION
+
+  do i=1,NC
+    K(i)=gamm(i)*PSAT(i)/PRESSION
+  enddo
+
+
+endsubroutine
