@@ -221,11 +221,11 @@ PRINT*,''
 OPEN(UNIT=69,FILE='RESULTATS.xls',STATUS='UNKNOWN')  !ouverture du fichier excel
 
 
-  WRITE(69,'(*(g15.9,:,"' // ACHAR(9) // '"))') 't','charge U','x1','x2','x3','y1','y2','y3','TEMPERATURE'
+  WRITE(69,'(*(g15.9,:,"' // ACHAR(9) // '"))') 't','charge U','x1','x2','x3','y1','y2','y3','TEMPERATURE','V'
   IF (GESTION==1) THEN
-    WRITE(69,'(*(g15.9,:,"' // ACHAR(9) // '"))') t,(X(I),I=1,NC+1),('0',I=1,NC),X(2*NC+2)
+    WRITE(69,'(*(g15.9,:,"' // ACHAR(9) // '"))') t,(X(I),I=1,NC+1),('0',I=1,NC),X(2*NC+2),X(2*NC+4)
   ELSE
-    WRITE(69,'(*(g15.9,:,"' // ACHAR(9) // '"))') t,(X(I),I=1,2*NC+2)
+    WRITE(69,'(*(g15.9,:,"' // ACHAR(9) // '"))') t,(X(I),I=1,2*NC+2),X(2*NC+4)
   ENDIF
 
 DO WHILE (ISTATE<3 .AND. ISTATE>=1)
@@ -245,9 +245,9 @@ DO WHILE (ISTATE<3 .AND. ISTATE>=1)
 
 
     IF (GESTION==1) THEN
-      WRITE(69,'(*(g15.9,:,"' // ACHAR(9) // '"))') t,(X(I),I=1,NC+1),('0',I=1,NC),X(2*NC+2)
+      WRITE(69,'(*(g15.9,:,"' // ACHAR(9) // '"))') t,(X(I),I=1,NC+1),('0',I=1,NC),X(2*NC+2),X(2*NC+4)
     ELSE
-      WRITE(69,'(*(g15.9,:,"' // ACHAR(9) // '"))') t,(X(I),I=1,2*NC+2)
+      WRITE(69,'(*(g15.9,:,"' // ACHAR(9) // '"))') t,(X(I),I=1,2*NC+2),X(2*NC+4)
     ENDIF
 enddo
 

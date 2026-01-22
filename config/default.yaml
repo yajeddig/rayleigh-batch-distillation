@@ -1,0 +1,85 @@
+# =============================================================================
+# Rayleigh Batch Distillation - Configuration
+# =============================================================================
+
+simulation:
+  # Simulation time [s]
+  t_final: 1000.0
+  # Output interval [s]
+  dt_output: 1.0
+
+operating_conditions:
+  # Pressure [Pa]
+  pressure: 101325.0
+  # Heat duty [W]
+  heat_duty: 40000.0
+  # Initial liquid charge [kmol]
+  initial_charge: 1.0
+  # Initial temperature [K] - use "bubble" for auto bubble point
+  initial_temperature: 300.0
+
+initial_composition:
+  # Mole fractions (must sum to 1.0)
+  chloroform: 0.20
+  methanol: 0.30
+  acetone: 0.50
+
+model_options:
+  # Enthalpy model: "ideal" or "excess"
+  enthalpy_model: "excess"
+  # Start mode: "cold" (T=T0) or "bubble" (T=T_bubble)
+  start_mode: "cold"
+
+# =============================================================================
+# Component Data (do not modify unless using different mixture)
+# =============================================================================
+
+components:
+  - name: chloroform
+    T_boiling_K: 334.33
+    H_vap_J_kmol: 2.95e7
+    Cp_vap_J_kmol_K: 6.89e4
+    Cp_liq_J_kmol_K: 1.17e5
+    antoine:
+      A: 146.43
+      B: -7792.3
+      C: -20.614
+      D: 0.024578
+      E: 1
+
+  - name: methanol
+    T_boiling_K: 337.85
+    H_vap_J_kmol: 3.53e7
+    Cp_vap_J_kmol_K: 4.64e4
+    Cp_liq_J_kmol_K: 8.91e4
+    antoine:
+      A: 81.768
+      B: -6876.0
+      C: -8.7078
+      D: 7.1926e-6
+      E: 2
+
+  - name: acetone
+    T_boiling_K: 329.44
+    H_vap_J_kmol: 2.96e7
+    Cp_vap_J_kmol_K: 8.05e4
+    Cp_liq_J_kmol_K: 1.34e5
+    antoine:
+      A: 69.006
+      B: -5599.6
+      C: -7.0985
+      D: 6.2237e-6
+      E: 2
+
+# NRTL binary interaction parameters
+nrtl:
+  # Cij matrix [J/mol] - asymmetric
+  C:
+    - [0.0, 2736.86, 228.457]
+    - [-1244.03, 0.0, 222.645]
+    - [-643.277, 184.701, 0.0]
+  # Alpha matrix - symmetric
+  alpha:
+    - [0.0, 0.095, 0.3043]
+    - [0.095, 0.0, 0.3084]
+    - [0.3043, 0.3084, 0.0]
